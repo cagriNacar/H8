@@ -1,0 +1,92 @@
+namespace HW7
+{
+    interface IPayable
+    {
+        decimal Amount { get; }
+
+        void Pay();
+    }
+
+    public abstract class Payment : IPayable, IComparable<Payment>
+    {
+        public decimal Amount { get; }
+
+        public static decimal TotalPaid { get; set; } = 0;
+
+        public Payment(decimal amount) 
+        { 
+            Amount = amount;
+
+        }
+
+        public abstract void Pay();
+
+        public int CompareTo(Payment other)
+        {
+            
+            return Amount.CompareTo(other.Amount);
+        }
+
+    }
+
+
+    public class CreditCard : Payment
+    {
+        public CreditCard(decimal amount) : base(amount) { }
+
+        public override void Pay()
+        {
+            TotalPaid += Amount;
+            Console.WriteLine($"Credit Card payment of {Amount:C} processed.");
+        }
+    }
+
+    public class Cash : Payment
+    {
+        public Cash(decimal amount) : base(amount) { }
+
+        public override void Pay()
+        {
+            TotalPaid += Amount;
+            Console.WriteLine($"Cash payment of {Amount:C} received.");
+        }
+    }
+
+    public class MobileWallet : Payment
+    {
+        public MobileWallet(decimal amount) : base(amount) { }
+
+        public override void Pay()
+        {
+            TotalPaid += Amount;
+            Console.WriteLine($"Mobile Wallet payment of {Amount:C} completed.");
+        }
+    }
+
+
+
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Payment[] payments = new Payment[3]
+          {
+            new CreditCard(250.50m),
+            new Cash(75.00m),
+            new MobileWallet(120.25m)
+          };
+
+            
+            Array.Sort(payments);
+
+            
+            foreach (var payment in payments)
+            {
+                payment.Pay();
+            }
+
+            
+            Console.WriteLine($"Total Paid: {Payment.TotalPaid:C}");
+        }
+    }
+}
